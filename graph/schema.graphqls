@@ -1,0 +1,47 @@
+########## Inputs
+input CreateConsultInput {
+  consultationTypeId: Int!
+  name: String
+  phonenumber: String!
+}
+
+input CreateConsultationTypeInput {
+  name: String!
+}
+
+########## Types
+type ConsultationType {
+  id: Int!
+  name: String!
+  consults: [Consult!]!
+}
+
+type Consult {
+  id: ID!
+  consultationType: ConsultationType!
+  name: String
+  phonenumber: String!
+  createdAt: String!
+  updatedAt: String!
+}
+
+########## Queries
+type Query {
+  getAllConsults: [Consult!]!
+  getConsultByID(id: ID!): Consult
+
+  getAllConsultationTypes: [ConsultationType!]!
+  getConsultationTypeByID(id: ID!): ConsultationType
+}
+
+########## Mutations
+type Mutation {
+  ########## Consultations
+  createConsultation(input: CreateConsultInput!): Consult
+  deleteConsultation(id: ID!): Boolean
+
+  ########## Consultation Types
+  createConsultationType(input: CreateConsultationTypeInput!): ConsultationType
+  updateConsultationType(id: ID!, input: CreateConsultationTypeInput!): ConsultationType
+  deleteConsultationType(id: ID!): Boolean
+}
